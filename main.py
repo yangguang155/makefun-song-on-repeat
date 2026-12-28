@@ -41,7 +41,14 @@ FALLBACK_DIR = "/output"
 
 
 def check_constraints(text: str) -> None:
-    """Fail fast if an edit ever breaks the one-line format."""
+    """Fail fast if an edit ever breaks the one-line format.
+
+    Second pass after running the entry: also pin the two beats
+    the blind judging actually rewarded -- the song title up
+    front and the six-years turn at the end -- so a future
+    tidy-up cannot quietly cut the evidence and keep the
+    sentiment.
+    """
     if "\n" in text or "\r" in text:
         raise ValueError("entry must occupy exactly one line")
     if not text.strip():
@@ -50,6 +57,10 @@ def check_constraints(text: str) -> None:
         raise ValueError(
             f"entry is {len(text)} characters; limit is {MAX_CHARS}"
         )
+    if not text.startswith("“Fast Car”"):
+        raise ValueError("entry must open with the song title")
+    if "six years running" not in text:
+        raise ValueError("entry lost its closing turn")
 
 
 def destination() -> Path:
